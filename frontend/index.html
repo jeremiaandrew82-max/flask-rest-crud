@@ -1,31 +1,54 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>User Management</title>
-    <link rel="stylesheet" href="style.css">
+  <title>User Management</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<h2>User Registration</h2>
-<input type="text" id="fullname" placeholder="Full Name">
-<input type="email" id="email" placeholder="Email">
-<input type="password" id="password" placeholder="Password">
-<button onclick="register()">Register</button>
-<p id="registerMsg"></p>
+<div class="container mt-4">
 
-<hr>
+  <h2 class="text-center mb-4">User Management System</h2>
 
-<h2>Login</h2>
-<input type="email" id="loginEmail" placeholder="Email">
-<input type="password" id="loginPassword" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="loginMsg"></p>
+  <!-- REGISTER -->
+  <div class="card p-3 mb-3">
+    <h4>Register</h4>
+    <input id="fullname" class="form-control mb-2" placeholder="Full Name">
+    <input id="email" class="form-control mb-2" placeholder="Email">
+    <input id="password" type="password" class="form-control mb-2" placeholder="Password">
+    <button class="btn btn-success" onclick="register()">Register</button>
+    <p id="registerMsg"></p>
+  </div>
 
-<hr>
+  <!-- LOGIN -->
+  <div class="card p-3 mb-3">
+    <h4>Login</h4>
+    <input id="loginEmail" class="form-control mb-2" placeholder="Email">
+    <input id="loginPassword" type="password" class="form-control mb-2" placeholder="Password">
+    <button class="btn btn-primary" onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
 
-<h2>Users List</h2>
-<button onclick="getUsers()">Load Users</button>
-<ul id="users"></ul>
+  <!-- USERS -->
+  <div class="card p-3">
+    <h4>Users</h4>
+    <button class="btn btn-secondary mb-2" onclick="loadUsers()">Load Users</button>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+  </div>
+
+</div>
 
 <script src="script.js"></script>
 </body>
